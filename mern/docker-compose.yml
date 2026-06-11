@@ -1,0 +1,41 @@
+services:
+  frontend: 
+    build: ./frontend
+    ports: 
+      - 5173:5173 
+    container_name: frontend
+    networks:
+      - mern 
+
+    
+  backend: 
+    build: ./backend 
+    ports:
+      - 5050:5050
+    depends_on: 
+      - mongodb 
+    networks: 
+      - mern 
+    
+  mongodb: 
+    image: mongo:latest 
+    container_name: mongodb
+    networks: 
+      - mern 
+    ports: 
+      - "27017:27017"
+    volumes: 
+      - mongodb-data:/data/db 
+
+
+networks:
+  mern: 
+
+
+volumes: 
+  mongodb-data: 
+
+  
+
+
+
